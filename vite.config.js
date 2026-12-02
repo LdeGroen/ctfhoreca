@@ -8,7 +8,8 @@ import { ctfServiceWorker } from 'ctf-ui/vite'
 // er niets binnen. Lokaal nalopen: zet VITE_API_URL=http://localhost:5173 in
 // .env.local (of :4173 in .env.production.local voor `vite preview`); dan gaan
 // /api en /auth via deze proxy.
-const BACKEND = 'https://backend.cafetheaterfestival.nl'
+// Tegen de demo: CTF_BACKEND=https://demo-backend.cafetheaterfestival.nl (2-12-2026).
+const BACKEND = process.env.CTF_BACKEND || 'https://backend.cafetheaterfestival.nl'
 
 const proxy = {
   '/api': { target: BACKEND, changeOrigin: true },
