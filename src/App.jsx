@@ -86,7 +86,7 @@ export default function App() {
             <Header lang={lang} setLang={setLang} onLogout={handleLogout} t={t} name={bundle?.location?.name} />
             <InstallPrompt t={t} />
             {loading && <div className="text-center text-gray-500 py-12">{t.loading}</div>}
-            {error && <div className="max-w-3xl mx-auto m-4 p-4 bg-red-50 text-red-700 rounded">{error}</div>}
+            {error && <div className="max-w-3xl mx-auto m-4 p-4 bg-red-50 text-red-700 rounded-sm">{error}</div>}
 
             {bundle && (
                 <>
@@ -116,7 +116,7 @@ export default function App() {
 // =====================================================================
 function Header({ lang, setLang, onLogout, t, name }) {
     return (
-        <header className="bg-ctf-primary text-white shadow">
+        <header className="bg-ctf-primary text-white shadow-sm">
             <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
                 <div>
                     <h1 className="text-xl md:text-2xl font-bold">{name ? `${t.welcome}, ${name}` : t.title}</h1>
@@ -124,7 +124,7 @@ function Header({ lang, setLang, onLogout, t, name }) {
                 </div>
                 <div className="flex items-center gap-2">
                     <LangSwitch lang={lang} setLang={setLang} />
-                    <button onClick={onLogout} className="text-xs px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded">{t.logout}</button>
+                    <button onClick={onLogout} className="text-xs px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded-sm">{t.logout}</button>
                 </div>
             </div>
         </header>
@@ -153,7 +153,7 @@ function TabBar({ tabs, active, onChange, t }) {
         safety: t.safety,
     };
     return (
-        <nav className="bg-white border-b shadow-sm sticky top-0 z-10">
+        <nav className="bg-white border-b shadow-xs sticky top-0 z-10">
             <div className="max-w-4xl mx-auto px-2 flex flex-wrap justify-center">
                 {tabs.map(id => (
                     <button
@@ -183,7 +183,7 @@ function LoginScreen({ onLogin, lang, setLang, error }) {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-ctf-primary/20 to-purple-100">
+        <div className="min-h-screen flex items-center justify-center px-4 bg-linear-to-br from-ctf-primary/20 to-purple-100">
             <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
                 <div className="flex justify-end mb-4"><LangSwitch lang={lang} setLang={setLang} /></div>
                 <h1 className="text-2xl font-bold text-ctf-primary">{t.title}</h1>
@@ -198,14 +198,14 @@ function LoginScreen({ onLogin, lang, setLang, error }) {
                         value={pin}
                         onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder={t.pincode}
-                        className="w-full border rounded p-3 text-center text-2xl tracking-[0.5em] font-mono focus:outline-none focus:ring-2 focus:ring-ctf-primary/40"
+                        className="w-full border rounded-sm p-3 text-center text-2xl tracking-[0.5em] font-mono focus:outline-hidden focus:ring-2 focus:ring-ctf-primary/40"
                         autoFocus
                     />
                     {error && <p className="text-sm text-red-600">{error}</p>}
                     <button
                         type="submit"
                         disabled={busy || pin.length < 6}
-                        className="w-full bg-ctf-primary text-white py-2.5 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50"
+                        className="w-full bg-ctf-primary text-white py-2.5 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50"
                     >{t.login}</button>
                 </form>
             </div>
@@ -224,7 +224,7 @@ function VoorstellingenTab({ items, lang, t }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {items.map(v => (
                     <button key={v.performance_id} onClick={() => setOpen(v)}
-                            className="text-left bg-white rounded-xl shadow-sm p-4 hover:shadow-md transition">
+                            className="text-left bg-white rounded-xl shadow-xs p-4 hover:shadow-md transition">
                         <div className="font-semibold">{v.title}</div>
                         {v.company && <div className="text-sm text-gray-500 mt-0.5">{v.company}</div>}
                         <div className="text-xs text-ctf-primary mt-2">{t.v_more} →</div>
@@ -248,7 +248,7 @@ function VoorstellingModal({ v, lang, t, onClose }) {
         : v.programmer_text;
 
     return (
-        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" onClick={onClose}>
+        <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" onClick={onClose}>
             <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                 {v.has_marketing && v.image && (
                     <img src={v.image} alt={v.title} className="w-full max-h-64 object-cover rounded-t-2xl" />
@@ -327,7 +327,7 @@ function WieIsWieTab({ teams, t }) {
 function PlaytimesTab({ playtimes, lang, t }) {
     if (!playtimes?.length) return <EmptyState text={t.playtimes_none} />;
     return (
-        <div className="bg-white rounded-xl shadow-sm divide-y">
+        <div className="bg-white rounded-xl shadow-xs divide-y">
             {playtimes.map((p, i) => (
                 <div key={i} className="p-4 flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -344,7 +344,7 @@ function PlaytimesTab({ playtimes, lang, t }) {
 function RehearsalsTab({ rehearsals, lang, t }) {
     if (!rehearsals?.length) return <EmptyState text={t.reh_none} />;
     return (
-        <div className="bg-white rounded-xl shadow-sm divide-y">
+        <div className="bg-white rounded-xl shadow-xs divide-y">
             {rehearsals.map(r => (
                 <div key={r.id} className="p-4 flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -372,7 +372,7 @@ function ContractsTab({ contracts, t }) {
         } catch { /* negeer */ } finally { setBusyId(null); }
     };
     return (
-        <div className="bg-white rounded-xl shadow-sm divide-y">
+        <div className="bg-white rounded-xl shadow-xs divide-y">
             {contracts.map(c => (
                 <div key={c.id} className="p-4 flex items-center justify-between gap-3">
                     <div className="min-w-0">
@@ -391,7 +391,7 @@ function ContractsTab({ contracts, t }) {
 function NotulenTab({ notulen, t }) {
     if (!notulen?.length) return <EmptyState text={t.notulen_none} />;
     return (
-        <div className="bg-white rounded-xl shadow-sm divide-y">
+        <div className="bg-white rounded-xl shadow-xs divide-y">
             {notulen.map(n => (
                 <a key={n.year} href={n.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 p-4 hover:bg-gray-50 transition">
                     <div className="min-w-0">
@@ -409,7 +409,7 @@ function InfosheetTab({ infosheet, lang, t }) {
     const html = infosheet?.[lang] || infosheet?.nl || '';
     if (!html.trim()) return <EmptyState text={t.infosheet_none} />;
     return (
-        <article className="bg-white rounded-xl shadow-sm p-6">
+        <article className="bg-white rounded-xl shadow-xs p-6">
             <div className="ctf-prose" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html, { ADD_TAGS: ['img'], ADD_ATTR: ['style', 'src', 'alt'] }) }} />
         </article>
     );
@@ -432,7 +432,7 @@ function SafetyTab({ veiligheid, lang, t }) {
                     >{s.label}</button>
                 ))}
             </div>
-            <article className="bg-white rounded-xl shadow-sm p-6">
+            <article className="bg-white rounded-xl shadow-xs p-6">
                 {html
                     ? <div className="ctf-prose" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />
                     : <div className="text-gray-400 text-center py-8">{t.no_items}</div>}
@@ -443,7 +443,7 @@ function SafetyTab({ veiligheid, lang, t }) {
 
 function PersonCard({ p, withPhoto = true }) {
     return (
-        <div className="bg-white rounded-xl shadow-sm p-4">
+        <div className="bg-white rounded-xl shadow-xs p-4">
             <div className="flex items-center gap-3">
                 {withPhoto && (p.photo ? (
                     <img src={p.photo} alt={p.name} className="w-14 h-14 rounded-full object-cover" />
@@ -506,7 +506,7 @@ function InstallPrompt({ t }) {
 
     if (!show) return null;
     return (
-        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="install-title">
+        <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="install-title">
             <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
                 <h2 id="install-title" className="text-lg font-bold text-ctf-primary">{t.install_title}</h2>
                 <p className="text-sm text-gray-600 mt-1">{t.install_intro}</p>
@@ -516,7 +516,7 @@ function InstallPrompt({ t }) {
                         <li>{t.install_ios_2}</li>
                     </ol>
                 ) : deferred ? (
-                    <button onClick={install} className="w-full mt-4 bg-ctf-primary text-white py-2.5 rounded font-medium hover:bg-ctf-primary/90">{t.install_button}</button>
+                    <button onClick={install} className="w-full mt-4 bg-ctf-primary text-white py-2.5 rounded-sm font-medium hover:bg-ctf-primary/90">{t.install_button}</button>
                 ) : (
                     <ol className="text-sm text-gray-700 mt-4 space-y-2 list-decimal list-inside">
                         <li>{t.install_android_1}</li>
@@ -567,7 +567,7 @@ function NotificationToggle({ vapidPublicKey, lang, t }) {
             ) : (
                 <div className="bg-white border rounded-lg px-4 py-3 flex items-center justify-between gap-3">
                     <div className="text-sm text-gray-700">{t.notif_intro}</div>
-                    <button onClick={enable} disabled={busy} className="whitespace-nowrap bg-ctf-primary text-white text-sm px-3 py-1.5 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.notif_enable}</button>
+                    <button onClick={enable} disabled={busy} className="whitespace-nowrap bg-ctf-primary text-white text-sm px-3 py-1.5 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.notif_enable}</button>
                 </div>
             )}
         </div>
@@ -575,7 +575,7 @@ function NotificationToggle({ vapidPublicKey, lang, t }) {
 }
 
 function EmptyState({ text }) {
-    return <div className="bg-white rounded-xl shadow-sm p-12 text-center text-gray-400">{text}</div>;
+    return <div className="bg-white rounded-xl shadow-xs p-12 text-center text-gray-400">{text}</div>;
 }
 
 function formatDateTime(iso, lang) {
